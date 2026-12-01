@@ -4,20 +4,15 @@
 -->
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=28&duration=2000&pause=1500&color=F2F2F2&background=00000000&center=true&vCenter=true&width=600&height=80&lines=me+is+mukul.;chess.+code.+canvas.;developer+by+necessity.;artist+by+compulsion.;%40rotten.paintbrush.">
-  <img alt="me is mukul." src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=28&duration=2000&pause=1500&color=111111&background=00000000&center=true&vCenter=true&width=600&height=80&lines=me+is+mukul.;chess.+code.+canvas.;developer+by+necessity.;artist+by+compulsion.;%40rotten.paintbrush.">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/me-is-mukul/me-is-mukul/output/github-contribution-grid-snake-dark.svg"><img alt="a snake eating my contribution graph" src="https://raw.githubusercontent.com/me-is-mukul/me-is-mukul/output/github-contribution-grid-snake.svg" width="100%"></picture>
 
-*developer by necessity &nbsp;·&nbsp; artist by compulsion &nbsp;·&nbsp; chess player by delusion*
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/me-is-mukul/me-is-mukul/output/header-dark.svg"><img alt="me is mukul. — developer by necessity · artist by compulsion · chess player by delusion" src="https://raw.githubusercontent.com/me-is-mukul/me-is-mukul/output/header-light.svg" width="100%"></picture>
 
-<br>
-
-[![portfolio](https://img.shields.io/badge/about.meismukul.in-0d0d0d?style=for-the-badge&logo=googlechrome&logoColor=white)](https://about.meismukul.in)
-[![LinkedIn](https://img.shields.io/badge/linkedin-0d0d0d?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0yMC40NDcgMjAuNDUyaC0zLjU1NHYtNS41NjljMC0xLjMyOC0uMDI3LTMuMDM3LTEuODUyLTMuMDM3LTEuODUzIDAtMi4xMzYgMS40NDUtMi4xMzYgMi45Mzl2NS42NjdIOS4zNTFWOWgzLjQxNHYxLjU2MWguMDQ2Yy40NzctLjcxIDEuNjM3LTIuMDY1IDMuMzctMi4wNjUgMy42MDEgMCA0LjI2NyAyLjM3IDQuMjY3IDUuNDU1djYuMjg2ek01LjMzNyA3LjQzM2EyLjA2NCAyLjA2NCAwIDEgMSAwLTQuMTI4IDIuMDY0IDIuMDY0IDAgMCAxIDAgNC4xMjh6bTEuNzgyIDEzLjAxOUgzLjU1NVY5aDMuNTY0djExLjQ1MnpNMjIuMjI1IDBIMS43NzFDLjc5MiAwIDAgLjc3NCAwIDEuNzI5djIwLjU0MkMwIDIzLjIyNy43OTIgMjQgMS43NzEgMjRoMjAuNDUxQzIzLjIgMjQgMjQgMjMuMjI3IDI0IDIyLjI3MVYxLjcyOUMyNCAuNzc0IDIzLjIgMCAyMi4yMjIgMHoiLz48L3N2Zz4=)](https://linkedin.com/in/mukul-aggarwal-377562316/)
-[![Instagram](https://img.shields.io/badge/@rotten.paintbrush-0d0d0d?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/rotten.paintbrush)
-[![Chess.com](https://img.shields.io/badge/chess.com-0d0d0d?style=for-the-badge&logo=chessdotcom&logoColor=white)](https://www.chess.com/member/rottenpaintbrush)
-[![LeetCode](https://img.shields.io/badge/leetcode-0d0d0d?style=for-the-badge&logo=leetcode&logoColor=white)](https://leetcode.com/u/meismukul/)
+[![portfolio](https://img.shields.io/badge/about.meismukul.in-0b0d12?style=for-the-badge&logo=googlechrome&logoColor=22d3ee)](https://about.meismukul.in)
+[![LinkedIn](https://img.shields.io/badge/linkedin-0b0d12?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2E3OGJmYSIgZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uNzEgMS42MzctMi4wNjUgMy4zNy0yLjA2NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYTIuMDY0IDIuMDY0IDAgMSAxIDAtNC4xMjggMi4wNjQgMi4wNjQgMCAwIDEgMCA0LjEyOHptMS43ODIgMTMuMDE5SDMuNTU1VjloMy41NjR2MTEuNDUyek0yMi4yMjUgMEgxLjc3MUMuNzkyIDAgMCAuNzc0IDAgMS43Mjl2MjAuNTQyQzAgMjMuMjI3Ljc5MiAyNCAxLjc3MSAyNGgyMC40NTFDMjMuMiAyNCAyNCAyMy4yMjcgMjQgMjIuMjcxVjEuNzI5QzI0IC43NzQgMjMuMiAwIDIyLjIyMiAweiIvPjwvc3ZnPg%3D%3D&logoColor=a78bfa)](https://linkedin.com/in/mukul-aggarwal-377562316/)
+[![Instagram](https://img.shields.io/badge/@rotten.paintbrush-0b0d12?style=for-the-badge&logo=instagram&logoColor=f472b6)](https://instagram.com/rotten.paintbrush)
+[![Chess.com](https://img.shields.io/badge/chess.com-0b0d12?style=for-the-badge&logo=chessdotcom&logoColor=34d399)](https://www.chess.com/member/rottenpaintbrush)
+[![LeetCode](https://img.shields.io/badge/leetcode-0b0d12?style=for-the-badge&logo=leetcode&logoColor=fbbf24)](https://leetcode.com/u/meismukul/)
 
 </div>
 
@@ -59,8 +54,6 @@
 <a href="https://www.chess.com/member/rottenpaintbrush"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/me-is-mukul/me-is-mukul/output/chess-dark.svg"><img alt="Chess.com ratings" src="https://raw.githubusercontent.com/me-is-mukul/me-is-mukul/output/chess-light.svg" width="49%"></picture></a>
 
 <br><br>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/me-is-mukul/me-is-mukul/output/github-contribution-grid-snake-dark.svg"><img alt="a snake eating my contribution graph" src="https://raw.githubusercontent.com/me-is-mukul/me-is-mukul/output/github-contribution-grid-snake.svg" width="100%"></picture>
 
 <sub>every card on this page is rebuilt daily by a github action in this repo. no third-party stats servers were harmed.</sub>
 

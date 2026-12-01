@@ -64,14 +64,20 @@ FEATURED = [
 
 THEMES = {
     "dark": {
-        "bg": "#0d0d0d", "border": "#262626", "title": "#f2f2f2", "text": "#8c8c8c",
-        "muted": "#4d4d4d", "track": "#1e1e1e", "fill": "#e6e6e6", "fill2": "#7a7a7a",
+        "bg": "#0b0d12", "border": "#1d2130", "title": "#f5f7fa", "text": "#9aa3b2",
+        "muted": "#5b6475", "track": "#1a1e29", "glow": 0.22,
+        # signature gradient + a small palette that every card draws from
+        "a1": "#22d3ee", "a2": "#a78bfa", "a3": "#f472b6",
+        "palette": ["#22d3ee", "#a78bfa", "#f472b6", "#fbbf24", "#34d399", "#60a5fa"],
     },
     "light": {
-        "bg": "#ffffff", "border": "#e3e3e3", "title": "#111111", "text": "#666666",
-        "muted": "#a6a6a6", "track": "#efefef", "fill": "#1a1a1a", "fill2": "#9a9a9a",
+        "bg": "#ffffff", "border": "#e5e7ef", "title": "#0f1219", "text": "#5b6475",
+        "muted": "#9aa3b2", "track": "#eef0f5", "glow": 0.10,
+        "a1": "#0891b2", "a2": "#7c3aed", "a3": "#db2777",
+        "palette": ["#0891b2", "#7c3aed", "#db2777", "#d97706", "#059669", "#2563eb"],
     },
 }
+CYAN, VIOLET, PINK, AMBER, EMERALD, BLUE = range(6)  # indexes into palette
 
 FONT = "'JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,'Liberation Mono',monospace"
 W = 420  # every card shares a width so the README grid lines up
@@ -238,47 +244,79 @@ def fmt(n) -> str:
     return f"{n:,}" if isinstance(n, int) else str(n)
 
 
-def card(theme: str, height: int, title: str, subtitle: str, body: str, label: str) -> str:
+def defs(theme: str, width: int, height: int, x0: float = 0, span: float | None = None) -> str:
+    """Shared gradients: a slowly drifting accent, a static one, and a corner glow."""
     t = THEMES[theme]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" viewBox="0 0 {W} {height}" role="img" aria-label="{escape(label)}">
-<title>{escape(label)}</title>
-<style>
+    span = span or width
+    stops = (f'<stop offset="0" stop-color="{t["a1"]}"/><stop offset=".5" stop-color="{t["a2"]}"/>'
+             f'<stop offset="1" stop-color="{t["a3"]}"/>')
+    return f"""<defs>
+<linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="{x0}" y1="0" x2="{x0 + span}" y2="0" spreadMethod="reflect">{stops}
+<animateTransform attributeName="gradientTransform" type="translate" values="0 0;{2 * span} 0" dur="12s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">{stops}</linearGradient>
+<linearGradient id="accd" x1="0" y1="0" x2="1" y2="1">{stops}</linearGradient>
+<radialGradient id="glow" cx="1" cy="0" r=".8"><stop offset="0" stop-color="{t["a2"]}" stop-opacity="{t["glow"]}"/>
+<stop offset=".55" stop-color="{t["a3"]}" stop-opacity="{t["glow"] / 4:.3f}"/><stop offset="1" stop-color="{t["a3"]}" stop-opacity="0"/></radialGradient>
+<clipPath id="clip"><rect width="{width}" height="{height}" rx="12"/></clipPath>
+</defs>"""
+
+
+def style(theme: str) -> str:
+    t = THEMES[theme]
+    return f"""<style>
 text{{font-family:{FONT};}}
 .t{{font-size:14px;font-weight:700;fill:{t['title']};}}
 .s{{font-size:11px;font-style:italic;fill:{t['muted']};}}
 .l{{font-size:11px;fill:{t['text']};}}
 .m{{font-size:10px;fill:{t['muted']};letter-spacing:.04em;}}
 .v{{font-size:12px;font-weight:700;fill:{t['title']};}}
-.b{{font-size:22px;font-weight:700;fill:{t['title']};}}
-.bar{{transform-box:fill-box;transform-origin:left center;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;}}
-.in{{animation:fade .6s ease-out both;}}
+.b{{font-size:24px;font-weight:800;}}
+.bar{{transform-box:fill-box;transform-origin:left center;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both;}}
+.in{{animation:fade .7s ease-out both;}}
 @keyframes grow{{from{{transform:scaleX(0)}}}}
 @keyframes fade{{from{{opacity:0}}}}
 @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
-</style>
-<rect x=".5" y=".5" width="{W - 1}" height="{height - 1}" rx="8" fill="{t['bg']}" stroke="{t['border']}"/>
-<text x="20" y="32"><tspan class="t">◈ {escape(title)}</tspan><tspan class="s" dx="10">{escape(subtitle)}</tspan></text>
-<line x1="20" y1="46" x2="{W - 20}" y2="46" stroke="{t['border']}"/>
+</style>"""
+
+
+def card(theme: str, height: int, title: str, subtitle: str, body: str, label: str) -> str:
+    t = THEMES[theme]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" viewBox="0 0 {W} {height}" role="img" aria-label="{escape(label)}">
+<title>{escape(label)}</title>
+{defs(theme, W, height)}
+{style(theme)}
+<g clip-path="url(#clip)">
+<rect width="{W}" height="{height}" fill="{t['bg']}"/>
+<rect width="{W}" height="{height}" fill="url(#glow)"/>
+<rect width="{W}" height="2" fill="url(#flow)"/>
+</g>
+<rect x=".5" y=".5" width="{W - 1}" height="{height - 1}" rx="11.5" fill="none" stroke="{t['border']}"/>
+<text x="20" y="34"><tspan class="t" fill="url(#acc)" style="fill:url(#acc)">◈</tspan><tspan class="t" dx="8">{escape(title)}</tspan><tspan class="s" dx="10">{escape(subtitle)}</tspan></text>
+<line x1="20" y1="48" x2="{W - 20}" y2="48" stroke="{t['border']}"/>
 <g class="in">{body}</g>
 </svg>
 """
 
 
-def bar(x, y, w, frac, theme, h=6, color=None, delay=0.0) -> str:
+def bar(x, y, w, frac, theme, h=6, color="url(#acc)", delay=0.0) -> str:
     t = THEMES[theme]
     frac = max(0.0, min(1.0, frac))
-    fill = color or t["fill"]
     out = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{h / 2}" fill="{t["track"]}"/>'
     if frac > 0:
         out += (f'<rect class="bar" style="animation-delay:{delay:.2f}s" x="{x}" y="{y}" '
-                f'width="{max(h, w * frac):.1f}" height="{h}" rx="{h / 2}" fill="{fill}"/>')
+                f'width="{max(h, w * frac):.1f}" height="{h}" rx="{h / 2}" fill="{color}"/>')
     return out
+
+
+def dot(x, y, color, r=3) -> str:
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{color}"/>'
 
 
 # ── cards ───────────────────────────────────────────────────────────────────
 
 
 def stats_card(s: dict, theme: str) -> str:
+    pal = THEMES[theme]["palette"]
     left = [("stars earned", s["stars"]), ("commits", s["commits"]),
             ("pull requests", s["prs"]), ("issues", s["issues"])]
     if "contrib_year" in s:
@@ -289,115 +327,171 @@ def stats_card(s: dict, theme: str) -> str:
     else:
         right = [("public repos", s["repos"]), ("followers", s["followers"])]
     body = ""
-    for col, rows in ((20, left), (228, right)):
+    for c, (col, rows) in enumerate(((20, left), (228, right))):
         for i, (k, v) in enumerate(rows):
-            y = 80 + i * 30
-            body += f'<text class="l" x="{col}" y="{y}">{escape(k)}</text>'
+            y = 82 + i * 30
+            body += dot(col + 3, y - 4, pal[(i + c * 4) % len(pal)])
+            body += f'<text class="l" x="{col + 14}" y="{y}">{escape(k)}</text>'
             body += f'<text class="v" x="{col + 172}" y="{y}" text-anchor="end">{escape(fmt(v))}</text>'
-    body += f'<line x1="210" y1="64" x2="210" y2="176" stroke="{THEMES[theme]["border"]}"/>'
+    body += f'<line x1="210" y1="66" x2="210" y2="178" stroke="{THEMES[theme]["border"]}"/>'
     return card(theme, 200, "github", "— i can center a div.", body, "GitHub stats")
+
+
+def lang_colors(langs: dict, theme: str) -> dict:
+    pal = THEMES[theme]["palette"]
+    top = sorted(langs, key=lambda k: -langs[k])[:TOP_LANGS]
+    return {name: pal[i % len(pal)] for i, name in enumerate(top)}
 
 
 def langs_card(langs: dict, theme: str) -> str:
     top = sorted(langs.items(), key=lambda kv: -kv[1])[:TOP_LANGS]
+    colors = lang_colors(langs, theme)
     total = sum(langs.values()) or 1
     lead = top[0][1] if top else 1
     body = ""
     for i, (name, size) in enumerate(top):
-        y = 74 + i * 20
-        pct = size / total
-        body += f'<text class="l" x="20" y="{y + 6}">{escape(name.lower())}</text>'
-        body += bar(140, y, 200, size / lead, theme, delay=i * 0.08)
-        body += f'<text class="v" x="400" y="{y + 7}" text-anchor="end">{pct:.1%}</text>'
+        y = 76 + i * 20
+        body += dot(23, y + 3, colors[name])
+        body += f'<text class="l" x="34" y="{y + 7}">{escape(name.lower())}</text>'
+        body += bar(140, y, 200, size / lead, theme, color=colors[name], delay=i * 0.08)
+        body += f'<text class="v" x="400" y="{y + 7}" text-anchor="end">{size / total:.1%}</text>'
     return card(theme, 200, "languages", "— by bytes, notebooks excluded.", body, "Top languages")
 
 
 def leetcode_card(d: dict, theme: str) -> str:
     t = THEMES[theme]
+    pal = t["palette"]
     solved, total = d["solved"], d["total"]
-    cx, cy, r = 78, 120, 44
+    cx, cy, r = 80, 122, 44
     circ = 2 * 3.14159265 * r
     frac = solved.get("All", 0) / max(1, total.get("All", 1))
     body = (
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["track"]}" stroke-width="6"/>'
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["fill"]}" stroke-width="6" '
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["track"]}" stroke-width="7"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#accd)" stroke-width="7" '
         f'stroke-linecap="round" stroke-dasharray="{circ * frac:.1f} {circ:.1f}" '
         f'transform="rotate(-90 {cx} {cy})"/>'
-        f'<text class="b" x="{cx}" y="{cy + 4}" text-anchor="middle">{solved.get("All", 0)}</text>'
-        f'<text class="m" x="{cx}" y="{cy + 20}" text-anchor="middle">/ {fmt(total.get("All", 0))}</text>'
+        f'<text class="b" x="{cx}" y="{cy + 5}" text-anchor="middle" fill="url(#acc)" style="fill:url(#acc)">{solved.get("All", 0)}</text>'
+        f'<text class="m" x="{cx}" y="{cy + 21}" text-anchor="middle">/ {fmt(total.get("All", 0))}</text>'
     )
-    diffs = ("Easy", "Medium", "Hard")
-    most = max(1, *(solved.get(k, 0) for k in diffs))
-    for i, diff in enumerate(diffs):
-        y = 72 + i * 34
+    diffs = (("Easy", pal[EMERALD]), ("Medium", pal[AMBER]), ("Hard", pal[PINK]))
+    most = max(1, *(solved.get(k, 0) for k, _ in diffs))
+    for i, (diff, color) in enumerate(diffs):
+        y = 74 + i * 34
         got, of = solved.get(diff, 0), total.get(diff, 1)
-        body += f'<text class="l" x="160" y="{y}">{diff.lower()}</text>'
+        body += dot(163, y - 4, color)
+        body += f'<text class="l" x="174" y="{y}">{diff.lower()}</text>'
         body += f'<text class="v" x="400" y="{y}" text-anchor="end">{got}<tspan class="m"> / {fmt(of)}</tspan></text>'
         # bars show the mix of what's solved (vs. the biggest bucket), not % of the catalogue
-        body += bar(160, y + 8, 240, got / most, theme, delay=i * 0.1)
+        body += bar(160, y + 8, 240, got / most, theme, color=color, delay=i * 0.1)
     contest = d.get("contest")
     if contest and contest.get("rating"):
         line = (f"contest {round(contest['rating'])} · top {contest['topPercentage']:.1f}% · "
                 f"{contest['attendedContestsCount']} contests")
-        body += f'<text class="m" x="20" y="186">{escape(line)}</text>'
+        body += f'<text class="m" x="20" y="188">{escape(line)}</text>'
     return card(theme, 200, "leetcode", "— problems solved. ego not.", body, "LeetCode stats")
 
 
 def chess_card(d: dict, theme: str) -> str:
     t = THEMES[theme]
+    pal = t["palette"]
+    mode_color = {"rapid": pal[EMERALD], "blitz": pal[AMBER], "bullet": pal[PINK], "daily": pal[BLUE]}
     body = (
-        '<text class="m" x="20" y="66">MODE</text>'
-        '<text class="m" x="128" y="66" text-anchor="end">NOW</text>'
-        '<text class="m" x="182" y="66" text-anchor="end">PEAK</text>'
-        '<text class="m" x="206" y="66">W · L · D</text>'
+        '<text class="m" x="20" y="68">MODE</text>'
+        '<text class="m" x="134" y="68" text-anchor="end">NOW</text>'
+        '<text class="m" x="184" y="68" text-anchor="end">PEAK</text>'
+        '<text class="m" x="206" y="68">W · L · D</text>'
     )
     rows = [(m, d.get(f"chess_{m}")) for m in ("rapid", "blitz", "bullet", "daily")]
     rows = [(m, v) for m, v in rows if v and v.get("last")][:4]
     for i, (mode, v) in enumerate(rows):
-        y = 90 + i * 24
+        y = 92 + i * 24
         rec = v.get("record", {})
         w, l, dr = rec.get("win", 0), rec.get("loss", 0), rec.get("draw", 0)
         n = max(1, w + l + dr)
-        body += f'<text class="l" x="20" y="{y}">{mode}</text>'
-        body += f'<text class="v" x="128" y="{y}" text-anchor="end">{v["last"]["rating"]}</text>'
-        body += f'<text class="l" x="182" y="{y}" text-anchor="end">{v.get("best", {}).get("rating", "—")}</text>'
+        body += dot(23, y - 4, mode_color[mode])
+        body += f'<text class="l" x="34" y="{y}">{mode}</text>'
+        body += f'<text class="v" x="134" y="{y}" text-anchor="end">{v["last"]["rating"]}</text>'
+        body += f'<text class="l" x="184" y="{y}" text-anchor="end">{v.get("best", {}).get("rating", "—")}</text>'
         body += f'<text class="l" x="206" y="{y}">{w} · {l} · {dr}</text>'
-        # win / draw / loss split
+        # win / draw / loss split: wins in the mode colour, draws muted, losses = empty track
         bx, bw = 330, 70
         ww, dw = bw * w / n, bw * dr / n
+        delay = f"animation-delay:{i * 0.08:.2f}s"
         body += (f'<rect x="{bx}" y="{y - 7}" width="{bw}" height="6" rx="3" fill="{t["track"]}"/>'
-                 f'<rect class="bar" style="animation-delay:{i * 0.08:.2f}s" x="{bx}" y="{y - 7}" '
-                 f'width="{ww + dw:.1f}" height="6" rx="3" fill="{t["fill2"]}"/>'
-                 f'<rect class="bar" style="animation-delay:{i * 0.08:.2f}s" x="{bx}" y="{y - 7}" '
-                 f'width="{ww:.1f}" height="6" rx="3" fill="{t["fill"]}"/>')
+                 f'<rect class="bar" style="{delay}" x="{bx}" y="{y - 7}" width="{ww + dw:.1f}" '
+                 f'height="6" rx="3" fill="{t["muted"]}"/>'
+                 f'<rect class="bar" style="{delay}" x="{bx}" y="{y - 7}" width="{ww:.1f}" '
+                 f'height="6" rx="3" fill="{mode_color[mode]}"/>')
     foot = []
     if d.get("tactics", {}).get("highest"):
         foot.append(f"puzzles peak {d['tactics']['highest']['rating']}")
     if d.get("puzzle_rush", {}).get("best"):
         foot.append(f"puzzle rush {d['puzzle_rush']['best']['score']}")
     foot.append("bar = win / draw / loss")
-    body += f'<text class="m" x="20" y="186">{escape(" · ".join(foot))}</text>'
+    body += f'<text class="m" x="20" y="188">{escape(" · ".join(foot))}</text>'
     return card(theme, 200, "chess.com", "— losing with dignity.", body, "Chess.com ratings")
 
 
-def repo_card(f: dict, repo: dict, theme: str) -> str:
+def repo_card(f: dict, repo: dict, colors: dict, theme: str) -> str:
     t = THEMES[theme]
     title = f.get("title", f["repo"])
-    body = ""
     lines = textwrap.wrap(f["blurb"], 54)
     if len(lines) > 2:
         raise ValueError(f"blurb for {f['repo']} is longer than two lines; shorten it")
+    body = ""
     for i, line in enumerate(lines):
-        body += f'<text class="l" x="20" y="{70 + i * 18}">{escape(line)}</text>'
-    meta = [(repo.get("language") or "—").lower(), f"★ {repo.get('stargazers_count', 0)}"]
+        body += f'<text class="l" x="20" y="{72 + i * 18}">{escape(line)}</text>'
+    lang = repo.get("language") or "—"
+    meta = [lang.lower(), f"★ {repo.get('stargazers_count', 0)}"]
     forks = repo.get("forks_count", 0)
     if forks:
         meta.append(f"{forks} fork{'s' if forks > 1 else ''}")
-    body += f'<text class="m" x="20" y="116">{escape("  ·  ".join(meta))}</text>'
+    # top languages share the languages-card colours; anything else (e.g. java) gets amber
+    color = colors.get(lang) or t["palette"][AMBER]
+    body += dot(23, 114, color)
+    body += f'<text class="m" x="33" y="118">{escape("  ·  ".join(meta))}</text>'
     if f.get("live"):
-        body += f'<text class="m" x="{W - 20}" y="116" text-anchor="end" fill="{t["title"]}">live ↗</text>'
-    svg = card(theme, 132, title, "", body, f"{title} repository")
-    return svg
+        body += (f'<text class="m" x="{W - 20}" y="118" text-anchor="end" fill="url(#acc)" '
+                 f'style="fill:url(#acc);font-weight:700">live ↗</text>')
+    return card(theme, 134, title, "", body, f"{title} repository")
+
+
+HEADER_LINES = ["developer by necessity.", "artist by compulsion.",
+                "chess player by delusion.", "@rotten.paintbrush"]
+
+
+def header_svg(theme: str) -> str:
+    """Name in a drifting gradient + rotating taglines. Transparent, sits on the page."""
+    t = THEMES[theme]
+    hw, hh = 840, 190
+    n = len(HEADER_LINES)
+    step = 3.5
+    cycle = n * step
+    shown = 100 / n
+    lines = "".join(
+        f'<text class="r" x="{hw / 2}" y="160" text-anchor="middle" '
+        f'style="animation-delay:{i * step}s">{escape(s)}</text>'
+        for i, s in enumerate(HEADER_LINES)
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{hw}" height="{hh}" viewBox="0 0 {hw} {hh}" role="img" aria-label="me is mukul.">
+<title>me is mukul.</title>
+{defs(theme, hw, hh, x0=hw / 2 - 190, span=380)}
+<defs><radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{t['a2']}" stop-opacity="{t['glow'] * .9:.2f}"/><stop offset="1" stop-color="{t['a2']}" stop-opacity="0"/></radialGradient></defs>
+<style>
+text{{font-family:{FONT};}}
+.k{{font-size:12px;letter-spacing:.42em;fill:{t['muted']};}}
+.n{{font-size:54px;font-weight:800;letter-spacing:-.02em;}}
+.r{{font-size:15px;fill:{t['text']};opacity:0;animation:rot {cycle}s infinite;}}
+@keyframes rot{{0%{{opacity:0}}{shown * .12:.1f}%{{opacity:1}}{shown * .88:.1f}%{{opacity:1}}{shown:.1f}%{{opacity:0}}100%{{opacity:0}}}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.r:first-of-type{{opacity:1}}}}
+</style>
+<ellipse cx="{hw / 2}" cy="92" rx="260" ry="70" fill="url(#halo)"/>
+<text class="k" x="{hw / 2 + 6}" y="34" text-anchor="middle">CHESS · CODE · CANVAS</text>
+<text class="n" x="{hw / 2}" y="104" text-anchor="middle" fill="url(#flow)" style="fill:url(#flow)">me is mukul.</text>
+<rect x="{hw / 2 - 60}" y="124" width="120" height="3" rx="1.5" fill="url(#flow)"/>
+{lines}
+</svg>
+"""
 
 
 # ── main ────────────────────────────────────────────────────────────────────
@@ -444,8 +538,10 @@ def main() -> int:
         write(out, "stats", lambda th: stats_card(stats, th))
         write(out, "langs", lambda th: langs_card(langs, th))
         for f in FEATURED:
-            write(out, f"repo-{f['repo']}", lambda th, f=f: repo_card(f, repos.get(f["repo"], {}), th))
+            write(out, f"repo-{f['repo']}", lambda th, f=f: repo_card(
+                f, repos.get(f["repo"], {}), lang_colors(langs, th), th))
 
+    write(out, "header", header_svg)
     gh_names = ["stats", "langs"] + [f"repo-{f['repo']}" for f in FEATURED]
     build(gh_names, github_job)
     build(["leetcode"], lambda: write(out, "leetcode", lambda th, d=fetch_leetcode(): leetcode_card(d, th)))
