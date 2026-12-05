@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" role="img" aria-label="GitHub stats">
+<title>GitHub stats</title>
+<defs>
+<linearGradient id="flow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="420" y2="0" spreadMethod="reflect"><stop offset="0" stop-color="#0891b2"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/>
+<animateTransform attributeName="gradientTransform" type="translate" values="0 0;840 0" dur="12s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0891b2"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+<linearGradient id="accd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0891b2"/><stop offset=".5" stop-color="#7c3aed"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+<radialGradient id="glow" cx="1" cy="0" r=".8"><stop offset="0" stop-color="#7c3aed" stop-opacity="0.1"/>
+<stop offset=".55" stop-color="#db2777" stop-opacity="0.025"/><stop offset="1" stop-color="#db2777" stop-opacity="0"/></radialGradient>
+<clipPath id="clip"><rect width="420" height="200" rx="12"/></clipPath>
+</defs>
+<style>
+text{font-family:'JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,'Liberation Mono',monospace;}
+.t{font-size:14px;font-weight:700;fill:#0f1219;}
+.s{font-size:11px;font-style:italic;fill:#9aa3b2;}
+.l{font-size:11px;fill:#5b6475;}
+.m{font-size:10px;fill:#9aa3b2;letter-spacing:.04em;}
+.v{font-size:12px;font-weight:700;fill:#0f1219;}
+.b{font-size:24px;font-weight:800;}
+.bar{transform-box:fill-box;transform-origin:left center;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both;}
+.in{animation:fade .7s ease-out both;}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g clip-path="url(#clip)">
+<rect width="420" height="200" fill="#ffffff"/>
+<rect width="420" height="200" fill="url(#glow)"/>
+<rect width="420" height="2" fill="url(#flow)"/>
+</g>
+<rect x=".5" y=".5" width="419" height="199" rx="11.5" fill="none" stroke="#e5e7ef"/>
+<text x="20" y="34"><tspan class="t" fill="url(#acc)" style="fill:url(#acc)">◈</tspan><tspan class="t" dx="8">github</tspan><tspan class="s" dx="10">— i can center a div.</tspan></text>
+<line x1="20" y1="48" x2="400" y2="48" stroke="#e5e7ef"/>
+<g class="in"><circle cx="23" cy="78" r="3" fill="#0891b2"/><text class="l" x="34" y="82">stars earned</text><text class="v" x="192" y="82" text-anchor="end">34</text><circle cx="23" cy="108" r="3" fill="#7c3aed"/><text class="l" x="34" y="112">commits</text><text class="v" x="192" y="112" text-anchor="end">384</text><circle cx="23" cy="138" r="3" fill="#db2777"/><text class="l" x="34" y="142">pull requests</text><text class="v" x="192" y="142" text-anchor="end">25</text><circle cx="23" cy="168" r="3" fill="#d97706"/><text class="l" x="34" y="172">issues</text><text class="v" x="192" y="172" text-anchor="end">0</text><circle cx="231" cy="78" r="3" fill="#059669"/><text class="l" x="242" y="82">contribs (1y)</text><text class="v" x="400" y="82" text-anchor="end">208</text><circle cx="231" cy="108" r="3" fill="#2563eb"/><text class="l" x="242" y="112">current streak</text><text class="v" x="400" y="112" text-anchor="end">1d</text><circle cx="231" cy="138" r="3" fill="#0891b2"/><text class="l" x="242" y="142">longest streak</text><text class="v" x="400" y="142" text-anchor="end">6d</text><circle cx="231" cy="168" r="3" fill="#7c3aed"/><text class="l" x="242" y="172">public repos</text><text class="v" x="400" y="172" text-anchor="end">32</text><line x1="210" y1="66" x2="210" y2="178" stroke="#e5e7ef"/></g>
+</svg>
